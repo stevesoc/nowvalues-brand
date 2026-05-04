@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NowValues Brand Guidelines</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --amber:#F5A523;
+    --amber-lt:#FFD080;
+    --amber-dk:#C97808;
+    --teal:#22D3EE;
+    --navy:#0C0E2E;
+    --navy2:#1A1460;
+    --white:#FFFFFF;
+    --offwhite:#F8F9FC;
+    --gray:#6B7280;
+    --gray-lt:#E5E7EB;
+    --text:#111827;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--offwhite);}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--gray-lt);padding:0 5%;}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .nav-brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;text-decoration:none;color:var(--text);}
+  .nav-brand .t{color:var(--teal);}
+  .nav-links{display:flex;gap:2rem;}
+  .nav-links a{text-decoration:none;color:var(--gray);font-size:0.88rem;font-weight:600;transition:color .2s;}
+  .nav-links a:hover{color:var(--amber);}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#3D1F8A 100%);padding:5rem 5%;display:flex;align-items:center;gap:4rem;flex-wrap:wrap;}
+  .hero-text{flex:1;min-width:280px;}
+  .hero-eyebrow{display:inline-block;background:rgba(245,165,35,.15);border:1px solid rgba(245,165,35,.3);border-radius:50px;padding:.35rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);margin-bottom:1.2rem;}
+  .hero h1{font-size:3rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:1rem;}
+  .hero h1 .t{color:var(--teal);}
+  .hero-sub{color:rgba(255,255,255,.65);font-size:1rem;line-height:1.7;max-width:480px;margin-bottom:2rem;}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--amber);color:#000;padding:.85rem 2rem;border-radius:8px;font-weight:800;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border:none;transition:all .2s;}
+  .btn-primary:hover{background:var(--amber-lt);transform:translateY(-2px);}
+  .btn-outline{border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:.85rem 1.8rem;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;display:inline-block;transition:all .2s;}
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+  .hero-logo-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:3rem 4rem;display:flex;align-items:center;justify-content:center;}
+
+  /* SECTIONS */
+  section{padding:5rem 5%;}
+  section.alt{background:#fff;}
+  .overline{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:.6rem;}
+  .section-title{font-size:2.2rem;font-weight:900;margin-bottom:.8rem;}
+  .section-sub{color:var(--gray);font-size:1rem;line-height:1.7;max-width:600px;margin-bottom:3rem;}
+
+  /* STORY */
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+  @media(max-width:768px){.story-grid{grid-template-columns:1fr;}}
+  .story-text h3{font-size:1.4rem;font-weight:800;margin-bottom:.8rem;}
+  .story-text p{color:var(--gray);line-height:1.8;margin-bottom:1.2rem;}
+  .meaning-card{background:linear-gradient(135deg,var(--amber) 0%,#E8900A 100%);border-radius:16px;padding:2rem;color:#000;}
+  .meaning-card h4{font-size:1.1rem;font-weight:900;margin-bottom:.8rem;}
+  .meaning-card ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+  .meaning-card ul li{font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:.5rem;}
+  .meaning-card ul li::before{content:"✦";font-size:.7rem;}
+
+  /* ANATOMY */
+  .anatomy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem;}
+  .anatomy-card{background:#fff;border:1px solid var(--gray-lt);border-radius:14px;padding:1.5rem;text-align:center;}
+  .anatomy-preview{height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+  .anatomy-card h4{font-size:.95rem;font-weight:800;margin-bottom:.4rem;}
+  .anatomy-card p{font-size:.82rem;color:var(--gray);line-height:1.5;}
+
+  /* LOGO VERSIONS */
+  .logos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  @media(max-width:768px){.logos-grid{grid-template-columns:1fr;}}
+  .logo-card{border-radius:16px;overflow:hidden;border:1px solid var(--gray-lt);}
+  .logo-card.dark{border-color:transparent;}
+  .logo-preview{height:200px;display:flex;align-items:center;justify-content:center;padding:2rem;}
+  .logo-preview.on-dark{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);}
+  .logo-preview.on-white{background:#fff;}
+  .logo-preview.on-gray{background:#F3F4F6;}
+  .logo-preview.on-black{background:#111;}
+  .logo-meta{background:#fff;padding:1.25rem 1.5rem;}
+  .logo-meta h4{font-size:.95rem;font-weight:800;margin-bottom:.25rem;}
+  .logo-meta .usage{font-size:.8rem;color:var(--gray);line-height:1.5;margin-bottom:.8rem;}
+  .logo-actions{display:flex;gap:.6rem;flex-wrap:wrap;}
+  .dl-btn{font-size:.75rem;font-weight:700;padding:.35rem .9rem;border-radius:50px;border:1.5px solid var(--gray-lt);background:transparent;color:var(--text);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.35rem;}
+  .dl-btn:hover{border-color:var(--amber);color:var(--amber);}
+  .dl-btn svg{width:12px;height:12px;}
+
+  /* COLORS */
+  .colors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;}
+  .color-card{background:#fff;border:1px solid var(--gray-lt);border-radius:14px;overflow:hidden;}
+  .color-swatch{height:100px;}
+  .color-info{padding:1.25rem;}
+  .color-name{font-size:1rem;font-weight:800;margin-bottom:.2rem;}
+  .color-vals{font-size:.8rem;color:var(--gray);line-height:1.8;}
+  .color-meaning{font-size:.8rem;color:var(--gray);margin-top:.5rem;line-height:1.5;border-top:1px solid var(--gray-lt);padding-top:.5rem;}
+
+  /* TYPOGRAPHY */
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;}
+  @media(max-width:600px){.type-grid{grid-template-columns:1fr;}}
+  .type-card{background:#fff;border:1px solid var(--gray-lt);border-radius:14px;padding:2rem;}
+  .type-card .sample{margin-bottom:1rem;}
+  .type-card h4{font-size:.88rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;}
+  .type-card p{font-size:.85rem;color:var(--gray);line-height:1.6;}
+  .type-scale{display:flex;flex-direction:column;gap:.5rem;margin-top:1.5rem;}
+  .type-scale-row{display:flex;align-items:baseline;gap:1rem;}
+  .type-scale-label{font-size:.75rem;color:var(--gray);width:60px;flex-shrink:0;}
+
+  /* GUIDELINES */
+  .guidelines-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  @media(max-width:700px){.guidelines-grid{grid-template-columns:1fr;}}
+  .guideline-col h3{font-size:1.1rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+  .guideline-col.do h3{color:#059669;}
+  .guideline-col.dont h3{color:#DC2626;}
+  .guideline-item{display:flex;gap:.75rem;margin-bottom:.75rem;align-items:flex-start;}
+  .guideline-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;margin-top:.1rem;}
+  .do .guideline-icon{background:#D1FAE5;color:#059669;}
+  .dont .guideline-icon{background:#FEE2E2;color:#DC2626;}
+  .guideline-item p{font-size:.88rem;color:var(--gray);line-height:1.6;}
+  .clearspace-box{background:#fff;border:1px solid var(--gray-lt);border-radius:14px;padding:2rem;margin-top:2rem;text-align:center;}
+  .clearspace-box h4{font-size:1rem;font-weight:800;margin-bottom:.5rem;}
+  .clearspace-box p{font-size:.85rem;color:var(--gray);line-height:1.6;}
+  .clearspace-demo{margin:1.5rem auto;display:inline-block;position:relative;}
+  .clearspace-inner{border:2px dashed rgba(245,165,35,.5);padding:1.5rem;background:rgba(245,165,35,.04);border-radius:8px;}
+
+  /* DOWNLOADS */
+  .downloads-section{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#3D1F8A 100%);}
+  .downloads-section .overline{color:var(--amber);}
+  .downloads-section .section-title{color:#fff;}
+  .downloads-section .section-sub{color:rgba(255,255,255,.6);}
+  .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;}
+  .dl-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:2rem;}
+  .dl-card.featured{background:rgba(245,165,35,.12);border-color:rgba(245,165,35,.35);}
+  .dl-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem;}
+  .dl-icon.amber{background:rgba(245,165,35,.2);}
+  .dl-icon.teal{background:rgba(34,211,238,.15);}
+  .dl-icon.purple{background:rgba(139,92,246,.15);}
+  .dl-card h4{font-size:1rem;font-weight:800;color:#fff;margin-bottom:.4rem;}
+  .dl-card p{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:1.2rem;}
+  .dl-list{list-style:none;margin-bottom:1.5rem;}
+  .dl-list li{font-size:.8rem;color:rgba(255,255,255,.7);padding:.25rem 0;display:flex;align-items:center;gap:.5rem;}
+  .dl-list li::before{content:"✓";color:var(--amber);font-weight:700;font-size:.75rem;}
+  .btn-dl{width:100%;padding:.75rem;border-radius:8px;font-weight:800;font-size:.88rem;cursor:pointer;border:none;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;}
+  .btn-dl.amber{background:var(--amber);color:#000;}
+  .btn-dl.amber:hover{background:var(--amber-lt);}
+  .btn-dl.outline{background:transparent;border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);}
+  .btn-dl.outline:hover{border-color:var(--teal);color:var(--teal);}
+
+  /* FOOTER */
+  footer{background:var(--navy);padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+  footer p{font-size:.8rem;color:rgba(255,255,255,.4);}
+  .footer-brand{display:flex;align-items:center;gap:.5rem;font-weight:900;color:#fff;font-size:1rem;}
+  .footer-brand .t{color:var(--teal);}
+
+  /* MISC */
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:50px;background:rgba(34,211,238,.1);color:var(--teal);border:1px solid rgba(34,211,238,.25);margin-bottom:.5rem;}
+  .hex-chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:700;font-family:monospace;background:var(--offwhite);border:1px solid var(--gray-lt);border-radius:6px;padding:.2rem .6rem;cursor:pointer;transition:all .2s;}
+  .hex-chip:hover{border-color:var(--amber);}
+  .hex-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <svg width="22" height="13" viewBox="44 22 132 66" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="navSun" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFE87A"/>
+            <stop offset="45%" stop-color="#F5A523"/>
+            <stop offset="100%" stop-color="#C97808"/>
+          </radialGradient>
+        </defs>
+        <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#navSun)"/>
+        <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="#F5A523"/>
+      </svg>
+      Now<span class="t">Values</span>
+    </a>
+    <div class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#logos">Logos</a>
+      <a href="#colors">Colors</a>
+      <a href="#typography">Typography</a>
+      <a href="#guidelines">Guidelines</a>
+      <a href="#downloads">Downloads</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Brand Guidelines</div>
+    <h1>NowValues<br><span class="t">Visual Identity</span></h1>
+    <p class="hero-sub">Everything you need to use the NowValues brand consistently — logos, colors, typography, and usage rules — all in one place.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="downloadSVGKit()">⬇ Download Brand Kit</button>
+      <a href="#logos" class="btn-outline">View All Logos</a>
+    </div>
+  </div>
+  <div class="hero-logo-box">
+    <svg width="280" height="150" viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="heroSun" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFE87A"/>
+          <stop offset="45%" stop-color="#F5A523"/>
+          <stop offset="100%" stop-color="#C97808"/>
+        </radialGradient>
+        <radialGradient id="heroBody" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFE566"/>
+          <stop offset="58%" stop-color="#F5A523"/>
+          <stop offset="100%" stop-color="#D48208"/>
+        </radialGradient>
+      </defs>
+      <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#heroSun)"/>
+      <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#heroBody)"/>
+      <ellipse cx="101" cy="60" rx="9" ry="6" fill="rgba(255,255,200,0.22)"/>
+      <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="30" font-weight="900" letter-spacing="-1">
+        <tspan fill="#ffffff">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+      </text>
+    </svg>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="story" class="alt">
+  <div class="overline">Our Brand Story</div>
+  <div class="section-title">The Philosophy Behind the Mark</div>
+  <p class="section-sub">Every element of the NowValues visual identity is intentional — designed to reflect honesty, warmth, and the belief that real value is timeless.</p>
+  <div class="story-grid">
+    <div class="story-text">
+      <h3>The Half-Sun</h3>
+      <p>The half-sun mark is the heart of the NowValues identity. A sun rising above the horizon — not yet fully visible, but unmistakably present. It represents the moment you discover something genuinely worth your money and attention.</p>
+      <p>The nine rays of the sun aren't decorative — they echo the nine letters in "NowValues," a subtle connection between the mark and the name. The flat base grounds the symbol, giving it stability and weight in any application.</p>
+      <h3 style="margin-top:1.5rem;">The Wordmark</h3>
+      <p>The wordmark pairs "Now" in white or dark with "Values" in electric teal. The contrast between the two words is deliberate: <em>Now</em> is urgent, present-tense, actionable. <em>Values</em> is enduring, principled, trustworthy. Together they form the brand promise.</p>
+    </div>
+    <div>
+      <div class="meaning-card" style="margin-bottom:1.25rem;">
+        <h4>What the Sun Represents</h4>
+        <ul>
+          <li>Warmth — we test products before recommending them</li>
+          <li>Clarity — honest reviews, no paid placements</li>
+          <li>Rising value — always looking for what's worth your money</li>
+          <li>Optimism — the best deals are still out there</li>
+        </ul>
+      </div>
+      <div style="background:#fff;border:1px solid var(--gray-lt);border-radius:16px;padding:1.5rem;">
+        <h4 style="font-size:.95rem;font-weight:800;margin-bottom:.8rem;">The Color Story</h4>
+        <p style="font-size:.85rem;color:var(--gray);line-height:1.7;margin-bottom:.8rem;"><strong style="color:var(--amber);">Amber Gold</strong> — The warmth of the sun. Optimism, value, and the feeling of a great find.</p>
+        <p style="font-size:.85rem;color:var(--gray);line-height:1.7;margin-bottom:.8rem;"><strong style="color:var(--teal);">Electric Teal</strong> — Clarity and precision. The cool counterbalance that says: we've done the research.</p>
+        <p style="font-size:.85rem;color:var(--gray);line-height:1.7;"><strong style="color:var(--navy);">Deep Navy</strong> — Trust, depth, and the dark sky the sun rises against. Our primary background.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANATOMY -->
+  <h3 style="margin-top:3.5rem;margin-bottom:.5rem;font-size:1.3rem;font-weight:800;">Logo Anatomy</h3>
+  <p style="color:var(--gray);font-size:.9rem;margin-bottom:1.5rem;">The three core components of the NowValues logo mark.</p>
+  <div class="anatomy-grid">
+    <div class="anatomy-card">
+      <div class="anatomy-preview">
+        <svg width="90" height="55" viewBox="44 22 132 66" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="a1" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE87A"/>
+              <stop offset="45%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#C97808"/>
+            </radialGradient>
+          </defs>
+          <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#a1)"/>
+        </svg>
+      </div>
+      <h4>The Nine Rays</h4>
+      <p>Nine sun rays radiating outward, matching the nine letters in "NowValues." The rays taper at the tips for precision.</p>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-preview">
+        <svg width="90" height="55" viewBox="62 62 100 40" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="a2" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE566"/>
+              <stop offset="58%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#D48208"/>
+            </radialGradient>
+          </defs>
+          <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#a2)"/>
+          <line x1="76" y1="86" x2="144" y2="86" stroke="#C97808" stroke-width="1.5" stroke-dasharray="3,3"/>
+        </svg>
+      </div>
+      <h4>The Solar Arc</h4>
+      <p>The upper semicircle — the body of the sun — sits at the horizon line. This flat base anchors the mark and creates visual stability.</p>
+    </div>
+    <div class="anatomy-card">
+      <div class="anatomy-preview">
+        <svg width="120" height="35" viewBox="48 95 124 22" xmlns="http://www.w3.org/2000/svg">
+          <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="18" font-weight="900" letter-spacing="-0.5">
+            <tspan fill="#111827">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+          </text>
+        </svg>
+      </div>
+      <h4>The Wordmark</h4>
+      <p>Set in system-ui / Segoe UI at weight 900. The two-tone treatment — neutral then teal — carries the brand's core tension: honesty and insight.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO VERSIONS -->
+<section id="logos">
+  <div class="overline">Logo Versions</div>
+  <div class="section-title">Choose the Right Version</div>
+  <p class="section-sub">Use the appropriate logo version based on your background and context. Never use a version that reduces legibility.</p>
+
+  <div class="logos-grid">
+
+    <!-- PRIMARY DARK -->
+    <div class="logo-card">
+      <div class="logo-preview on-dark">
+        <svg width="240" height="128" viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="v1a" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE87A"/>
+              <stop offset="45%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#C97808"/>
+            </radialGradient>
+            <radialGradient id="v1b" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE566"/>
+              <stop offset="58%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#D48208"/>
+            </radialGradient>
+          </defs>
+          <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#v1a)"/>
+          <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#v1b)"/>
+          <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="30" font-weight="900" letter-spacing="-1">
+            <tspan fill="#ffffff">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+          </text>
+        </svg>
+      </div>
+      <div class="logo-meta">
+        <div class="tag">Primary</div>
+        <h4>Full Color — Dark Background</h4>
+        <p class="usage">The primary logo. Use on dark navy, dark purple, or dark-image backgrounds. This is the preferred version for the website, app headers, and digital-first contexts.</p>
+        <div class="logo-actions">
+          <button class="dl-btn" onclick="downloadSVG('primary-dark')"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> SVG</button>
+          <button class="dl-btn" onclick="downloadPNG('primary-dark',600,322)"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIMARY LIGHT -->
+    <div class="logo-card">
+      <div class="logo-preview on-white" style="border-bottom:1px solid var(--gray-lt);">
+        <svg width="240" height="128" viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="v2a" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE87A"/>
+              <stop offset="45%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#C97808"/>
+            </radialGradient>
+            <radialGradient id="v2b" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE566"/>
+              <stop offset="58%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#D48208"/>
+            </radialGradient>
+          </defs>
+          <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#v2a)"/>
+          <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#v2b)"/>
+          <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="30" font-weight="900" letter-spacing="-1">
+            <tspan fill="#0C0E2E">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+          </text>
+        </svg>
+      </div>
+      <div class="logo-meta">
+        <div class="tag">Light Variant</div>
+        <h4>Full Color — Light Background</h4>
+        <p class="usage">Use on white or light gray backgrounds. The wordmark switches from white to deep navy to maintain contrast. Ideal for print, documents, and light-themed interfaces.</p>
+        <div class="logo-actions">
+          <button class="dl-btn" onclick="downloadSVG('primary-light')"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> SVG</button>
+          <button class="dl-btn" onclick="downloadPNG('primary-light',600,322)"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ICON MARK -->
+    <div class="logo-card">
+      <div class="logo-preview on-gray">
+        <svg width="100" height="70" viewBox="44 20 132 70" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="v3a" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE87A"/>
+              <stop offset="45%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#C97808"/>
+            </radialGradient>
+            <radialGradient id="v3b" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE566"/>
+              <stop offset="58%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#D48208"/>
+            </radialGradient>
+          </defs>
+          <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#v3a)"/>
+          <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#v3b)"/>
+        </svg>
+      </div>
+      <div class="logo-meta">
+        <div class="tag">Icon Mark</div>
+        <h4>Half-Sun Icon Only</h4>
+        <p class="usage">The standalone half-sun mark. Use for favicons, app icons, social media profile pictures, and any context where space is too limited for the full wordmark.</p>
+        <div class="logo-actions">
+          <button class="dl-btn" onclick="downloadSVG('icon-mark')"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> SVG</button>
+          <button class="dl-btn" onclick="downloadPNG('icon-mark',300,300)"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORDMARK ONLY -->
+    <div class="logo-card">
+      <div class="logo-preview on-white" style="border-bottom:1px solid var(--gray-lt);">
+        <svg width="220" height="60" viewBox="30 95 160 25" xmlns="http://www.w3.org/2000/svg">
+          <text x="110" y="114" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="28" font-weight="900" letter-spacing="-1">
+            <tspan fill="#0C0E2E">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+          </text>
+        </svg>
+      </div>
+      <div class="logo-meta">
+        <div class="tag">Wordmark</div>
+        <h4>Wordmark Only</h4>
+        <p class="usage">The NowValues name without the sun mark. Use when the icon mark is already visible nearby, or in horizontal navigation elements where a simplified identity is needed.</p>
+        <div class="logo-actions">
+          <button class="dl-btn" onclick="downloadSVG('wordmark')"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> SVG</button>
+          <button class="dl-btn" onclick="downloadPNG('wordmark',600,160)"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONOCHROME BLACK -->
+    <div class="logo-card">
+      <div class="logo-preview on-white" style="border-bottom:1px solid var(--gray-lt);">
+        <svg width="240" height="128" viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="#111827"/>
+          <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="#111827"/>
+          <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="30" font-weight="900" letter-spacing="-1" fill="#111827">NowValues</text>
+        </svg>
+      </div>
+      <div class="logo-meta">
+        <div class="tag">Monochrome</div>
+        <h4>Monochrome Black</h4>
+        <p class="usage">Single-color black version. Use for print materials, embossing, engraving, and any production method that doesn't support full color. Light backgrounds only.</p>
+        <div class="logo-actions">
+          <button class="dl-btn" onclick="downloadSVG('mono-black')"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> SVG</button>
+          <button class="dl-btn" onclick="downloadPNG('mono-black',600,322)"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> PNG</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MONOCHROME WHITE -->
+    <div class="logo-card">
+      <div class="logo-preview on-black">
+        <svg width="240" height="128" viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="#FFFFFF"/>
+          <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="#FFFFFF"/>
+          <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="30" font-weight="900" letter-spacing="-1" fill="#FFFFFF">NowValues</text>
+        </svg>
+      </div>
+      <div class="logo-meta">
+        <div class="tag">Monochrome</div>
+        <h4>Monochrome White</h4>
+        <p class="usage">Single-color white version. Use exclusively on dark or photographic backgrounds where color reproduction is limited. Ensures maximum visibility against dark surfaces.</p>
+        <div class="logo-actions">
+          <button class="dl-btn" onclick="downloadSVG('mono-white')"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> SVG</button>
+          <button class="dl-btn" onclick="downloadPNG('mono-white',600,322)"><svg viewBox="0 0 12 12"><path d="M6 8L2 4h3V1h2v3h3L6 8z" fill="currentColor"/><rect x="1" y="9" width="10" height="1.5" rx=".75" fill="currentColor"/></svg> PNG</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BRAND COLORS -->
+<section id="colors" class="alt">
+  <div class="overline">Brand Colors</div>
+  <div class="section-title">The NowValues Palette</div>
+  <p class="section-sub">Use these colors consistently across all digital and print applications. Never approximate — always match the exact values below.</p>
+  <div class="colors-grid">
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:linear-gradient(135deg,#FFE87A,#F5A523,#C97808);"></div>
+      <div class="color-info">
+        <div class="color-name">Amber Gold</div>
+        <div class="color-vals">
+          HEX &nbsp;<span class="hex-chip" onclick="copyHex('#F5A523',this)"><span class="hex-dot" style="background:#F5A523;"></span>#F5A523</span><br>
+          RGB &nbsp;245, 165, 35<br>
+          CMYK &nbsp;0, 33, 86, 4
+        </div>
+        <div class="color-meaning">The primary brand color. Used for the sun mark, key accents, and call-to-action elements. Conveys warmth, optimism, and value.</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:linear-gradient(135deg,#67E8F9,#22D3EE,#0E9FB8);"></div>
+      <div class="color-info">
+        <div class="color-name">Electric Teal</div>
+        <div class="color-vals">
+          HEX &nbsp;<span class="hex-chip" onclick="copyHex('#22D3EE',this)"><span class="hex-dot" style="background:#22D3EE;"></span>#22D3EE</span><br>
+          RGB &nbsp;34, 211, 238<br>
+          CMYK &nbsp;86, 11, 0, 7
+        </div>
+        <div class="color-meaning">The secondary brand color. Used for "Values" in the wordmark, teal accents, and information highlights. Conveys clarity, precision, and insight.</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:linear-gradient(135deg,#1A1460,#0C0E2E);"></div>
+      <div class="color-info">
+        <div class="color-name">Deep Navy</div>
+        <div class="color-vals">
+          HEX &nbsp;<span class="hex-chip" onclick="copyHex('#0C0E2E',this)"><span class="hex-dot" style="background:#0C0E2E;border:1px solid #333;"></span>#0C0E2E</span><br>
+          RGB &nbsp;12, 14, 46<br>
+          CMYK &nbsp;74, 70, 0, 82
+        </div>
+        <div class="color-meaning">Primary background color. Used for all dark-mode surfaces, the website background, and as the night sky the sun rises against. Never use as text color.</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#FFD080;"></div>
+      <div class="color-info">
+        <div class="color-name">Amber Light</div>
+        <div class="color-vals">
+          HEX &nbsp;<span class="hex-chip" onclick="copyHex('#FFD080',this)"><span class="hex-dot" style="background:#FFD080;"></span>#FFD080</span><br>
+          RGB &nbsp;255, 208, 128<br>
+          CMYK &nbsp;0, 18, 50, 0
+        </div>
+        <div class="color-meaning">Hover and highlight state for amber elements. Used for button hover states and soft amber backgrounds. Never use as the primary amber — it is a supporting tone only.</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#F8F9FC;border-bottom:1px solid #E5E7EB;"></div>
+      <div class="color-info">
+        <div class="color-name">Off-White</div>
+        <div class="color-vals">
+          HEX &nbsp;<span class="hex-chip" onclick="copyHex('#F8F9FC',this)"><span class="hex-dot" style="background:#F8F9FC;border:1px solid #ddd;"></span>#F8F9FC</span><br>
+          RGB &nbsp;248, 249, 252<br>
+          CMYK &nbsp;2, 1, 0, 1
+        </div>
+        <div class="color-meaning">Page background for light-mode contexts. Used for section backgrounds, cards, and any neutral light surface. Softer than pure white to reduce eye strain.</div>
+      </div>
+    </div>
+
+    <div class="color-card">
+      <div class="color-swatch" style="background:#8892B0;"></div>
+      <div class="color-info">
+        <div class="color-name">Steel Muted</div>
+        <div class="color-vals">
+          HEX &nbsp;<span class="hex-chip" onclick="copyHex('#8892B0',this)"><span class="hex-dot" style="background:#8892B0;"></span>#8892B0</span><br>
+          RGB &nbsp;136, 146, 176<br>
+          CMYK &nbsp;23, 17, 0, 31
+        </div>
+        <div class="color-meaning">Used for secondary text, captions, and meta information on dark backgrounds. Maintains accessibility while receding from primary content.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section id="typography">
+  <div class="overline">Typography</div>
+  <div class="section-title">Type System</div>
+  <p class="section-sub">NowValues uses system fonts for zero-latency rendering across all platforms. The wordmark and all brand communications use the same stack.</p>
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="sample">
+        <div style="font-size:2.5rem;font-weight:900;letter-spacing:-1px;line-height:1.1;color:var(--text);">Now<span style="color:var(--teal);">Values</span></div>
+      </div>
+      <h4>Primary Typeface</h4>
+      <p style="font-weight:700;font-size:1rem;margin-bottom:.4rem;">Segoe UI / System UI</p>
+      <p>The primary font stack: <code style="background:var(--offwhite);padding:.1rem .4rem;border-radius:4px;font-size:.8rem;">'Segoe UI', system-ui, -apple-system, sans-serif</code>. Uses the native OS font — Segoe UI on Windows, San Francisco on Mac/iOS, and Roboto on Android. Weight 900 for beadlines and the wordmark.</p>
+    </div>
+    <div class="type-card">
+      <div class="sample">
+        <div style="font-size:1rem;font-weight:400;color:var(--gray);line-height:1.7;">We don't just link products — we use them. If we wouldn't recommend it to family, it doesn't go on NowValues.</div>
+      </div>
+      <h4>Body Text</h4>
+      <p style="font-weight:700;font-size:1rem;margin-bottom:.4rem;">System UI — Regular / Medium</p>
+      <p>Body copy at weight 400–600. Never go below 14px for body text. Line height 1.6–1.8 for comfortable reading. Color: <code style="background:var(--offwhite);padding:.1rem .4rem;border-radius:4px;font-size:.8rem;">#6B7280</code> on light backgrounds, <code style="background:var(--offwhite);padding:.1rem .4rem;border-radius:4px;font-size:.8rem;">#8892B0</code> on dark.</p>
+    </div>
+  </div>
+  <div style="background:#fff;border:1px solid var(--gray-lt);border-radius:14px;padding:2rem;margin-top:1.5rem;">
+    <h4 style="font-size:.88rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;">Type Scale</h4>
+    <div class="type-scale">
+      <div class="type-scale-row"><span class="type-scale-label" style="font-size:.75rem;color:var(--gray);">72px</span><span style="font-size:2.5rem;font-weight:900;line-height:1;">Display</span></div>
+      <div class="type-scale-row"><span class="type-scale-label">48px</span><span style="font-size:2rem;font-weight:900;line-height:1;">H1 Headline</span></div>
+      <div class="type-scale-row"><span class="type-scale-label">32px</span><span style="font-size:1.5rem;font-weight:800;line-height:1;">H2 Section</span></div>
+      <div class="type-scale-row"><span class="type-scale-label">24px</span><span style="font-size:1.25rem;font-weight:700;line-height:1;">H3 Subsection</span></div>
+      <div class="type-scale-row"><span class="type-scale-label">18px</span><span style="font-size:1rem;font-weight:400;line-height:1;">Body Large</span></div>
+      <div class="type-scale-row"><span class="type-scale-label">14px</span><span style="font-size:.88rem;font-weight:400;line-height:1;color:var(--gray);">Body / Caption</span></div>
+      <div class="type-scale-row"><span class="type-scale-label">11px</span><span style="font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--amber);">OVERLINE / LABEL</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDELINES -->
+<section id="guidelines" class="alt">
+  <div class="overline">Usage Guidelines</div>
+  <div class="section-title">Do's and Don'ts</div>
+  <p class="section-sub">Follow these rules to keep the NowValues identity consistent and legible across every application.</p>
+
+  <div class="guidelines-grid">
+    <div class="guideline-col do">
+      <h3>✓ Do</h3>
+      <div class="guideline-item">
+        <div class="guideline-icon">✓</div>
+        <p>Use the full color logo on dark navy or deep purple backgrounds where the amber and teal read clearly.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✓</div>
+        <p>Use the light-background version on white or light gray surfaces — switch the wordmark to deep navy.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✓</div>
+        <p>Maintain minimum clear space equal to the height of the "N" in the wordmark on all sides of the logo.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✓</div>
+        <p>Scale the logo proportionally — always lock the aspect ratio when resizing.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✓</div>
+        <p>Use the icon mark alone for small applications like favicons (16px–64px) and social media avatars.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✓</div>
+        <p>Use monochrome versions when color printing is unavailable or impractical.</p>
+      </div>
+    </div>
+    <div class="guideline-col dont">
+      <h3>✗ Don't</h3>
+      <div class="guideline-item">
+        <div class="guideline-icon">✗</div>
+        <p>Don't change the colors of any logo element — no recoloring the sun mark, wordmark, or background.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✗</div>
+        <p>Don't place the full color logo on busy or photographic backgrounds where legibility is compromised.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✗</div>
+        <p>Don't stretch, skew, or distort the logo in any direction — always maintain the original proportions.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✗</div>
+        <p>Don't add drop shadows, outlines, or visual effects to any logo version.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✗</div>
+        <p>Don't rearrange logo elements — the sun mark always appears above or to the left of the wordmark.</p>
+      </div>
+      <div class="guideline-item">
+        <div class="guideline-icon">✗</div>
+        <p>Don't use the white monochrome version on light backgrounds — it will disappear entirely.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="clearspace-box">
+    <h4>Minimum Clear Space</h4>
+    <p>Always maintain a clear zone around the logo equal to the height of the "N" in the wordmark (approximately 1× the cap-height). This ensures the logo always has room to breathe.</p>
+    <div class="clearspace-demo">
+      <div style="padding:20px;border:2px dashed rgba(245,165,35,.4);border-radius:8px;background:rgba(245,165,35,.04);">
+        <svg width="180" height="96" viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="csG" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE87A"/>
+              <stop offset="45%" stop-color="#F5A523"/>
+              <stop offset="100%" stop-color="#C97808"/>
+            </radialGradient>
+          </defs>
+          <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#csG)"/>
+          <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="#F5A523"/>
+          <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',-apple-system,system-ui,sans-serif" font-size="30" font-weight="900" letter-spacing="-1" fill="#111827">Now<tspan fill="#22D3EE">Values</tspan></text>
+        </svg>
+      </div>
+      <div style="font-size:.75rem;color:var(--gray);margin-top:.75rem;">↔ Clear zone = cap-height of "N" on all sides</div>
+    </div>
+    <p style="margin-top:.5rem;font-size:.85rem;"><strong>Minimum size:</strong> 120px wide for digital applications, 30mm for print. Never display below these thresholds.</p>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section id="downloads" class="downloads-section">
+  <div class="overline">Downloads</div>
+  <div class="section-title">Brand Kit</div>
+  <p class="section-sub">Everything you need to use the NowValues brand consistently across all applications.</p>
+  <div class="dl-grid">
+
+    <div class="dl-card featured">
+      <div class="dl-icon amber">⬇</div>
+      <h4>Complete SVG Kit</h4>
+      <p>All six logo variants as scalable vector files. Infinitely sharp at any size.</p>
+      <ul class="dl-list">
+        <li>Primary Dark (full color)</li>
+        <li>Primary Light (full color)</li>
+        <li>Icon Mark only</li>
+        <li>Wordmark only</li>
+        <li>Monochrome Black</li>
+        <li>Monochrome White</li>
+      </ul>
+      <button class="btn-dl amber" onclick="downloadSVGKit()">⬇ Download All SVGs</button>
+    </div>
+
+    <div class="dl-card">
+      <div class="dl-icon teal">🖼</div>
+      <h4>PNG Files</h4>
+      <p>Raster images with transparent backgrounds for documents, presentations, and social media.</p>
+      <ul class="dl-list">
+        <li>All 6 logo variants</li>
+        <li>300px, 600px, 1200px sizes</li>
+        <li>Transparent backgrounds</li>
+      </ul>
+      <button class="btn-dl outline" onclick="downloadAllPNGs()">⬇ Download PNGs</button>
+    </div>
+
+    <div class="dl-card">
+      <div class="dl-icon purple">📄</div>
+      <h4>Brand Guidelines PDF</h4>
+      <p>A single downloadable PDF with all color values, typography specs, and usage rules.</p>
+      <ul class="dl-list">
+        <li>Color codes (HEX, RGB, CMYK)</li>
+        <li>Typography specifications</li>
+        <li>Do's and don'ts</li>
+        <li>Minimum size guidelines</li>
+      </ul>
+      <button class="btn-dl outline" onclick="downloadBrandPDF()">⬇ Download PDF</button>
+    </div>
+
+  </div>
+
+  <div style="margin-top:2.5rem;padding:1.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;">
+    <p style="color:rgba(255,255,255,.5);font-size:.85rem;text-align:center;">Questions about brand usage? Contact <a href="mailto:steve@strategiconlinecorp.com" style="color:var(--amber);">steve@strategiconlinecorp.com</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <svg width="22" height="13" viewBox="44 22 132 66" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ftSun" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFE87A"/>
+          <stop offset="45%" stop-color="#F5A523"/>
+          <stop offset="100%" stop-color="#C97808"/>
+        </radialGradient>
+      </defs>
+      <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#ftSun)"/>
+      <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="#F5A523"/>
+    </svg>
+    Now<span class="t">Values</span>
+  </div>
+  <p>© 2025 NowValues.com · Brand Guidelines</p>
+  <p>All logos are property of NowValues.com</p>
+</footer>
+
+<script>
+// ── SVG SOURCE STRINGS ────────────────────────────────────────────────────
+const SVGs = {
+  'primary-dark': `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 220 118">
+  <rect width="220" height="118" fill="#0C0E2E"/>
+  <defs>
+    <radialGradient id="g1" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE87A"/>
+      <stop offset="45%" stop-color="#F5A523"/>
+      <stop offset="100%" stop-color="#C97808"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE566"/>
+      <stop offset="58%" stop-color="#F5A523"/>
+      <stop offset="100%" stop-color="#D48208"/>
+    </radialGradient>
+  </defs>
+  <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#g1)"/>
+  <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#g2)"/>
+  <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="30" font-weight="900" letter-spacing="-1">
+    <tspan fill="#ffffff">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+  </text>
+</svg>`,
+  'primary-light': `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 220 118">
+  <rect width="220" height="118" fill="#FFFFFF"/>
+  <defs>
+    <radialGradient id="g1" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE87A"/>
+      <stop offset="45%" stop-color="#F5A523"/>
+      <stop offset="100%" stop-color="#C97808"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE566"/>
+      <stop offset="58%" stop-color="#F5A523"/>
+      <stop offset="100%" stop-color="#D48208"/>
+    </radialGradient>
+  </defs>
+  <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#g1)"/>
+  <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#g2)"/>
+  <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="30" font-weight="900" letter-spacing="-1">
+    <tspan fill="#0C0E2E">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+  </text>
+</svg>`,
+  'icon-mark': `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="44 20 132 70">
+  <defs>
+    <radialGradient id="g1" cx="110" cy="63" r="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE87A"/>
+      <stop offset="45%" stop-color="#F5A523"/>
+      <stop offset="100%" stop-color="#C97808"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="108" cy="66" r="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE566"/>
+      <stop offset="58%" stop-color="#F5A523"/>
+      <stop offset="100%" stop-color="#D48208"/>
+    </radialGradient>
+  </defs>
+  <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="url(#g1)"/>
+  <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="url(#g2)"/>
+</svg>`,
+  'wordmark': `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160" viewBox="30 95 160 25">
+  <text x="110" y="114" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="28" font-weight="900" letter-spacing="-1">
+    <tspan fill="#0C0E2E">Now</tspan><tspan fill="#22D3EE">Values</tspan>
+  </text>
+</svg>`,
+  'mono-black': `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 220 118">
+  <rect width="220" height="118" fill="#FFFFFF"/>
+  <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="#111827"/>
+  <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="#111827"/>
+  <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="30" font-weight="900" letter-spacing="-1" fill="#111827">NowValues</text>
+</svg>`,
+  'mono-white': `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 220 118">
+  <rect width="220" height="118" fill="#111111"/>
+  <path d="M 172,86 L 143.3,79.4 L 167.3,62.3 L 138.3,67.1 L 153.8,42.2 L 128.9,57.7 L 133.7,28.7 L 116.6,52.7 L 110,24 L 103.4,52.7 L 86.3,28.7 L 91.1,57.7 L 66.2,42.2 L 81.7,67.1 L 52.7,62.3 L 76.7,79.4 L 48,86 Z" fill="#FFFFFF"/>
+  <path d="M 144,86 A 34,34 0 0,0 76,86 Z" fill="#FFFFFF"/>
+  <text x="110" y="111" text-anchor="middle" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="30" font-weight="900" letter-spacing="-1" fill="#FFFFFF">NowValues</text>
+</svg>`
+};
+
+// ── DOWNLOAD SVG ─────────────────────────────────────────────────────────
+function downloadSVG(key) {
+  const svgStr = SVGs[key];
+  const blob = new Blob([svgStr], {type:'image/svg+xml'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nowvalues-logo-${key}.svg`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ── DOWNLOAD PNG (canvas render) ─────────────────────────────────────────
+function downloadPNG(key, w, h) {
+  const svgStr = SVGs[key];
+  const blob = new Blob([svgStr], {type:'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = function() {
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `nowvalues-logo-${key}-${w}px.png`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+// ── DOWNLOAD ALL SVGs AS ZIP (fallback: sequential downloads) ─────────────
+function downloadSVGKit() {
+  const keys = Object.keys(SVGs);
+  keys.forEach((k,i) => setTimeout(() => downloadSVG(k), i * 300));
+}
+
+// ── DOWNLOAD ALL PNGs ─────────────────────────────────────────────────────
+function downloadAllPNGs() {
+  const specs = [
+    ['primary-dark',600,322],['primary-light',600,322],
+    ['icon-mark',300,300],['wordmark',600,160],
+    ['mono-black',600,322],['mono-white',600,322]
+  ];
+  specs.forEach((s,i) => setTimeout(() => downloadPNG(s[0],s[1],s[2]), i * 500));
+}
+
+// ── DOWNLOAD BRAND PDF ────────────────────────────────────────────────────
+function downloadBrandPDF() {
+  window.print();
+}
+
+// ── COPY HEX ─────────────────────────────────────────────────────────────
+function copyHex(hex, el) {
+  navigator.clipboard.writeText(hex).then(() => {
+    const orig = el.innerHTML;
+    el.innerHTML = '✓ Copied!';
+    el.style.borderColor = '#F5A523';
+    setTimeout(() => { el.innerHTML = orig; el.style.borderColor = ''; }, 1500);
+  });
+}
+</script>
+</body>
+</html>
